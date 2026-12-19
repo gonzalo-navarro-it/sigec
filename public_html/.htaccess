@@ -1,0 +1,5 @@
+# Los errores de PHP no se muestran en la página (darían rutas del disco); quedan en el log de Apache.
+<IfModule php_module>
+    php_flag display_errors Off
+    php_flag log_errors On
+</IfModule>

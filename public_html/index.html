@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIGEC · Iniciar sesión</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Merriweather:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/sigec.css?v=20261219">
+</head>
+<body>
+    <main class="acceso">
+        <!-- Panel principal (61,8 %): identidad del sistema -->
+        <section class="acceso-marca">
+            <div class="marca-cabecera">
+                <img class="marca-logo" src="img/logo-claro.svg" alt="" width="144" height="96">
+                <h1 class="logo">SIGEC</h1>
+            </div>
+            <p class="lema">Genética Angus colorado, registrada de punta a punta</p>
+            <p class="subtitulo">Sistema Integral de Gestión Genética de Cabaña</p>
+            <p class="texto">Genealogía, ADN y producción de la cabaña, en un solo lugar.</p>
+            <p class="texto"><a class="enlace-claro" href="catalogo.html">Ver el catálogo de reproductores en venta</a> (sin iniciar sesión)</p>
+
+            <!-- Ilustración propia: horizonte, potrero y alambrado (sin personas ni animales) -->
+            <svg class="marca-campo" viewBox="0 0 610 144" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+                <circle cx="470" cy="62" r="26" fill="#C9A66B" opacity=".55"/>
+                <path d="M0 96 C120 70 230 78 340 92 S520 80 610 70 V144 H0 Z" fill="#F5EBDD" opacity=".14"/>
+                <path d="M0 112 C140 96 300 104 430 110 S560 104 610 100 V144 H0 Z" fill="#F5EBDD" opacity=".22"/>
+                <path d="M0 126 H610" stroke="#C9A66B" stroke-width="1" opacity=".5"/>
+                <g stroke="#FBF6EE" stroke-width="3" stroke-linecap="round" opacity=".75">
+                    <path d="M34 140V102M110 140V104M186 140V106M262 140V107M338 140V107M414 140V106M490 140V104M566 140V102"/>
+                </g>
+                <g stroke="#FBF6EE" stroke-width="1.2" fill="none" opacity=".6">
+                    <path d="M34 108 Q72 112 110 110 T186 112 T262 113 T338 113 T414 112 T490 110 T566 108"/>
+                    <path d="M34 120 Q72 124 110 122 T186 124 T262 125 T338 125 T414 124 T490 122 T566 120"/>
+                    <path d="M34 131 Q72 134 110 133 T186 134 T262 135 T338 135 T414 134 T490 133 T566 131"/>
+                </g>
+            </svg>
+        </section>
+
+        <!-- Panel lateral (38,2 %): formulario de inicio de sesión (P01) -->
+        <section class="acceso-formulario">
+            <h2>Iniciar sesión</h2>
+            <form id="form-login">
+                <label for="usuario">Usuario</label>
+                <input type="text" id="usuario" name="usuario" autocomplete="username" required>
+
+                <label for="clave">Contraseña</label>
+                <input type="password" id="clave" name="clave" autocomplete="current-password" required>
+
+                <button type="submit">Ingresar</button>
+            </form>
+
+            <div id="mensaje" class="estado" hidden></div>
+
+            <p class="ayuda">¿Olvidaste tu clave? Pedile al administrador del sistema que te asigne una nueva. La cuenta se bloquea después de 5 intentos fallidos.</p>
+
+            <!-- Modo demo: aparece solo si el servidor tiene MODO_DEMO = true (login.js pregunta a api/login.php) -->
+            <section id="demo" class="demo" hidden aria-labelledby="demo-titulo">
+                <p class="demo-aviso">ℹ Modo demostración</p>
+                <h3 id="demo-titulo">Entrar como…</h3>
+                <div id="demo-roles" class="demo-roles"></div>
+            </section>
+        </section>
+    </main>
+    <script src="js/login.js?v=20261219"></script>
+</body>
+</html>

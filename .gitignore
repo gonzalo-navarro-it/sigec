@@ -1,0 +1,28 @@
+# --- Entregas, copias y comprimidos: no forman parte del sistema ---
+*.zip
+/ENTREGA SIGEC - Gonzalo Navarro/
+/Entrega SIGEC/
+/navarro_g/
+/_no_subir/
+
+# --- Salidas e instrucciones de trabajo con Claude ---
+/Claude outputs/
+/CLAUDE.md
+/docs/PROGRESO.md
+
+# --- Datos: se generan con herramientas/recrear_datos_de_prueba.php ---
+/sigec_datos/colecciones/*
+!/sigec_datos/colecciones/.gitkeep
+/sigec_datos/respaldos/
+*.lock
+*.tmp
+
+# --- Carpetas temporales de las pruebas automáticas ---
+/pruebas/datos_prueba/
+
+# --- Sistema operativo y editor ---
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/

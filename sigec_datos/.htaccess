@@ -1,0 +1,3 @@
+# Bloquea todo acceso desde el navegador a esta carpeta (RNF-09).
+# PHP la puede seguir leyendo, porque abre los archivos desde el disco.
+Require all denied

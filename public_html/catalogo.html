@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIGEC · Catálogo de reproductores</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Merriweather:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/sigec.css?v=20261219">
+</head>
+<body>
+    <!-- Lado cliente (P12 a P14, nivel N0): no hace falta iniciar sesión -->
+    <header class="barra">
+        <a class="barra-logo" href="catalogo.html" aria-label="Catálogo SIGEC, volver al inicio del catálogo">
+            <img src="img/logo-claro.svg" alt="" width="42" height="28">
+            <span>SIGEC · Catálogo</span>
+        </a>
+        <span class="barra-usuario">Reproductores Angus colorado y negro</span>
+        <a class="boton-salir" href="mi_consulta.html">Mi consulta</a>
+        <a class="boton-salir boton-ingresar" href="index.html">Ingresar</a>
+    </header>
+
+    <!-- Encabezado de la cabaña -->
+    <section class="cabana">
+        <img class="cabana-logo" src="img/logo.svg" alt="" width="144" height="96">
+        <div>
+            <h1 class="cabana-titulo">Reproductores Angus colorado</h1>
+            <p class="lema lema-oscuro">Genética Angus colorado, registrada de punta a punta</p>
+            <p class="ayuda">Toros y vaquillonas con su pedigrí, sus DEP publicadas y el estado de su ADN. Consultá sin registrarte.</p>
+        </div>
+    </section>
+
+    <main class="contenido contenido-ancho">
+        <div id="mensaje" class="estado" hidden></div>
+
+        <!-- P12 · Catálogo -->
+        <section id="vista-catalogo">
+            <h2>Reproductores en venta</h2>
+            <form id="filtros" class="filtros" aria-label="Filtros del catálogo">
+                <div><label for="filtro-categoria">Categoría</label><select id="filtro-categoria"></select></div>
+                <div><label for="filtro-color">Color</label><select id="filtro-color"></select></div>
+            </form>
+            <div id="tarjetas" class="tarjetas"></div>
+        </section>
+
+        <!-- P13 · Ficha pública -->
+        <section id="vista-ficha" hidden>
+            <p class="miga"><a href="catalogo.html">Catálogo</a> › <span id="miga-nombre"></span></p>
+            <div class="reparto-oro">
+                <div class="reparto-principal">
+                    <div class="foto-aurea" aria-hidden="true"></div>
+                    <h2 id="ficha-nombre"></h2>
+                    <dl class="datos" id="ficha-datos"></dl>
+                    <div id="ficha-adn" class="estado"></div>
+                    <h3>DEP publicadas</h3>
+                    <div id="ficha-dep"></div>
+                    <h3>Pedigrí (3 generaciones)</h3>
+                    <div id="ficha-pedigri" class="arbol"></div>
+                </div>
+                <aside class="reparto-lateral">
+                    <h3>Consultar por este animal</h3>
+                    <form id="form-consulta">
+                        <label for="c-nombre">Nombre o empresa</label><input id="c-nombre" required maxlength="120" autocomplete="name">
+                        <label for="c-cuit">CUIT</label><input id="c-cuit" required inputmode="numeric" placeholder="98-12345678-9">
+                        <label for="c-email">Email</label><input id="c-email" type="email" required autocomplete="email">
+                        <label for="c-telefono">Teléfono</label><input id="c-telefono" required autocomplete="tel">
+                        <label for="c-localidad">Localidad</label><input id="c-localidad" required>
+                        <label for="c-mensaje">Tu consulta</label><textarea id="c-mensaje" rows="4" required maxlength="1000"></textarea>
+                        <button type="submit">Consultar</button>
+                    </form>
+                    <div id="codigo-consulta" class="estado" hidden></div>
+                </aside>
+            </div>
+        </section>
+    </main>
+    <script src="js/semaforo.js?v=20261219"></script>
+    <script src="js/comun.js?v=20261219"></script>
+    <script src="js/catalogo.js?v=20261219"></script>
+</body>
+</html>

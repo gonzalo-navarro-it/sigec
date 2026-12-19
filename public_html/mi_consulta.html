@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIGEC · Mi consulta</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Merriweather:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/sigec.css?v=20261219">
+</head>
+<body>
+    <!-- P14 · Mi consulta (lado cliente, sin usuario): se entra con el CUIT y el código de la consulta -->
+    <header class="barra">
+        <a class="barra-logo" href="catalogo.html" aria-label="Catálogo SIGEC, volver al catálogo">
+            <img src="img/logo-claro.svg" alt="" width="42" height="28">
+            <span>SIGEC · Catálogo</span>
+        </a>
+        <span class="barra-usuario">Mi consulta</span>
+        <a class="boton-salir" href="catalogo.html">Volver al catálogo</a>
+        <a class="boton-salir boton-ingresar" href="index.html">Ingresar</a>
+    </header>
+
+    <main class="contenido">
+        <h2>Mi consulta</h2>
+        <div id="mensaje" class="estado" hidden></div>
+        <form id="form-mi-consulta">
+            <fieldset>
+                <legend>Escribí tu CUIT y el código que recibiste</legend>
+                <div class="grilla">
+                    <div><label for="cuit">CUIT</label><input id="cuit" required inputmode="numeric"></div>
+                    <div><label for="codigo">Código de la consulta</label><input id="codigo" required maxlength="8" autocomplete="off"></div>
+                </div>
+                <button type="submit">Ver mis consultas</button>
+            </fieldset>
+        </form>
+        <section id="resultado" class="bloque" hidden>
+            <h3 id="saludo"></h3>
+            <div id="consultas"></div>
+            <h3>Mis compras</h3>
+            <div id="compras"></div>
+        </section>
+    </main>
+    <script src="js/semaforo.js?v=20261219"></script>
+    <script src="js/comun.js?v=20261219"></script>
+    <script>
+        // Estados de la consulta con el semáforo (RNF-28)
+        const ESTADO = { nueva: ['pendiente', 'Nueva: todavía no la respondimos'], respondida: ['correcto', 'Respondida'], cerrada: ['correcto', 'Cerrada'] };
+        document.getElementById('form-mi-consulta').addEventListener('submit', async function (evento) {
+            evento.preventDefault();
+            const caja = document.getElementById('mensaje');
+            caja.hidden = true;
+            const datos = await fetch('api/catalogo.php', {
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ accion: 'mi_consulta', cuit: document.getElementById('cuit').value, codigo: document.getElementById('codigo').value }),
+            }).then(function (r) { return r.json(); }).catch(function () { return { ok: false, mensaje: 'No se pudo conectar con el servidor.' }; });
+            if (!datos.ok) {
+                mostrarEstado(caja, 'atencion', datos.mensaje);
+                document.getElementById('resultado').hidden = true;
+                return;
+            }
+            document.getElementById('saludo').textContent = 'Consultas de ' + datos.nombre;
+            const zona = document.getElementById('consultas');
+            zona.innerHTML = '';
+            zona.appendChild(tabla(['Fecha', 'Animal', 'Tu consulta', 'Estado'], datos.consultas.map(function (c) {
+                const e = ESTADO[c.estado] || ['pendiente', c.estado];
+                return [fechaLinda(c.fecha), c.animal, c.mensaje, SEMAFORO[e[0]].icono + ' ' + e[1]];
+            })));
+            const compras = document.getElementById('compras');
+            compras.innerHTML = '';
+            compras.appendChild(crear('p', datos.compras.length === 0 ? 'Todavía no tenés compras registradas.' : ''));
+            document.getElementById('resultado').hidden = false;
+        });
+    </script>
+</body>
+</html>
